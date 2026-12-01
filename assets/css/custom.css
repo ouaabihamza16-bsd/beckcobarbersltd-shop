@@ -1,0 +1,229 @@
+/* Beck & Co Barbers – custom styles (plain CSS alongside Tailwind CDN) */
+
+:root {
+  --ink: #1F2A36;
+  --brass: #B8893C;
+  --brass-700: #85612A;
+  --night: #121417;
+  --cream: #F5F1EA;
+  --steel: #8A8F94;
+}
+
+html { scroll-padding-top: 5rem; }
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background: var(--brass);
+  color: var(--night);
+  font-weight: 600;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus { top: 1rem; outline: 3px solid var(--cream); outline-offset: 2px; }
+
+main:focus { outline: none; }
+
+/* Focus states */
+.focus-ring:focus { outline: none; }
+.focus-ring:focus-visible,
+a:focus-visible,
+button:focus-visible,
+iframe:focus-visible {
+  outline: 3px solid var(--brass);
+  outline-offset: 3px;
+}
+
+/* Navigation */
+.nav-link {
+  color: rgba(245, 241, 234, 0.85);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.nav-link:hover { color: var(--brass); }
+
+/* Hero decoration: diagonal brass stripes, fading out */
+.hero {
+  background-image:
+    radial-gradient(ellipse at 15% 0%, rgba(184, 137, 60, 0.16), transparent 55%),
+    linear-gradient(160deg, var(--ink) 0%, var(--night) 70%);
+}
+.hero-stripes {
+  background-image: repeating-linear-gradient(
+    135deg,
+    rgba(184, 137, 60, 0.10) 0 14px,
+    transparent 14px 40px
+  );
+  -webkit-mask-image: linear-gradient(to left, #000 0%, transparent 100%);
+          mask-image: linear-gradient(to left, #000 0%, transparent 100%);
+}
+
+/* Section labels */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--brass-700);
+}
+.eyebrow-light { color: var(--brass); }
+
+/* Inline text links */
+.text-link {
+  color: var(--brass-700);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.text-link:hover { color: var(--ink); text-decoration-thickness: 2px; }
+
+/* Service cards (on ink background) */
+.service-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(245, 241, 234, 0.12);
+  border-radius: 1rem;
+  background: rgba(18, 20, 23, 0.45);
+  padding: 1.75rem;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.service-card:hover { border-color: rgba(184, 137, 60, 0.55); transform: translateY(-2px); }
+.icon-badge {
+  display: inline-flex;
+  width: 3rem;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  background: rgba(184, 137, 60, 0.15);
+  color: var(--brass);
+}
+.service-list {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(245, 241, 234, 0.12);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.service-list li {
+  position: relative;
+  padding-left: 1.1rem;
+  margin-top: 0.4rem;
+  color: rgba(245, 241, 234, 0.92);
+}
+.service-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 9999px;
+  background: var(--brass);
+}
+
+/* Fact cards (on cream background) */
+.fact-card {
+  border: 1px solid rgba(31, 42, 54, 0.1);
+  border-radius: 1rem;
+  background: #fff;
+  padding: 1.75rem;
+  box-shadow: 0 1px 2px rgba(18, 20, 23, 0.05);
+}
+.fact-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--brass-700);
+}
+
+/* Footer links (including dialog buttons) */
+.footer-link {
+  color: rgba(245, 241, 234, 0.85);
+  text-decoration: underline;
+  text-decoration-color: rgba(184, 137, 60, 0.6);
+  text-underline-offset: 3px;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.footer-link:hover { color: var(--brass); }
+
+/* Legal dialogs */
+.legal-dialog {
+  width: min(44rem, calc(100% - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+}
+.legal-dialog::backdrop { background: rgba(18, 20, 23, 0.72); }
+.legal-inner { display: flex; flex-direction: column; max-height: calc(100vh - 2rem); }
+.legal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(31, 42, 54, 0.12);
+}
+.legal-body {
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem 2rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: rgba(31, 42, 54, 0.9);
+}
+.legal-body h3 {
+  margin-top: 1.5rem;
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink);
+}
+.legal-body p { margin-top: 0.5rem; }
+.legal-body ul { margin-top: 0.5rem; padding-left: 1.25rem; list-style: disc; }
+.legal-body li { margin-top: 0.4rem; }
+.dialog-close {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(31, 42, 54, 0.2);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.dialog-close:hover { background: rgba(31, 42, 54, 0.08); }
+
+body.dialog-open { overflow: hidden; }
+
+@media (min-width: 640px) {
+  .legal-head { padding: 1.5rem 2rem; }
+  .legal-body { padding: 1.5rem 2rem 2.5rem; }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .service-card:hover { transform: none; }
+}
